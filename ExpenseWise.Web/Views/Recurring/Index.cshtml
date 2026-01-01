@@ -1,0 +1,27 @@
+@model IEnumerable<ExpenseWise.Domain.Entities.RecurringTransaction>
+@{
+    ViewData["Title"] = "Transactions récurrentes";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Transactions récurrentes</h2>
+    <a class="btn btn-primary" asp-action="Create">Créer</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Portefeuille</th><th>Libellé</th><th>Montant</th><th>Fréquence</th><th>Actif</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Wallet?.Name</td>
+            <td>@r.Payee</td>
+            <td>@r.Amount.ToString("N2")</td>
+            <td>@r.Frequency (@r.Interval)</td>
+            <td>@(r.Active ? "Oui" : "Non")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@r.Id">Modifier</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@r.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

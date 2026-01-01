@@ -1,0 +1,35 @@
+@model ExpenseWise.Domain.Entities.Category
+@{
+    ViewData["Title"] = "Modifier la catégorie";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Nom</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label">Type</label>
+        <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<CategoryType>()"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ParentCategoryId" class="form-label">Catégorie parente</label>
+        <select asp-for="ParentCategoryId" class="form-select" asp-items="ViewBag.Parents">
+            <option value="">(Aucune)</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Color" class="form-label">Couleur</label>
+        <input asp-for="Color" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Icon" class="form-label">Icône</label>
+        <input asp-for="Icon" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

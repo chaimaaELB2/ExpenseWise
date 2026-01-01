@@ -1,0 +1,26 @@
+@model IEnumerable<ExpenseWise.Application.DTOs.BudgetStatusDto>
+@{
+    ViewData["Title"] = "Suivi des budgets";
+}
+<h2>@ViewData["Title"]</h2>
+<div class="row">
+@foreach (var b in Model)
+{
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">@b.WalletName</h5>
+                <p class="card-text">@b.CategoryName ?? "Toutes dépenses" (@b.Period)</p>
+                <div class="progress mb-2" role="progressbar" aria-valuenow="@b.Percentage" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar @(b.Percentage >= 100 ? "bg-danger" : "bg-success")" style="width:@b.Percentage%"></div>
+                </div>
+                <small>@b.SpentAmount.ToString("N2") / @b.LimitAmount.ToString("N2")</small>
+                @if (b.Percentage >= 100)
+                {
+                    <div class="text-danger fw-bold mt-2">Dépassement</div>
+                }
+            </div>
+        </div>
+    </div>
+}
+</div>

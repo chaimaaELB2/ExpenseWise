@@ -1,0 +1,11 @@
+@model ExpenseWise.Domain.Entities.RecurringTransaction
+@{
+    ViewData["Title"] = "Supprimer la récurrence";
+}
+<h2>Supprimer</h2>
+<p>Supprimer la récurrence <strong>@Model.Payee</strong> ?</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

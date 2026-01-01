@@ -1,0 +1,69 @@
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var wallets = ViewBag.Wallets as IEnumerable<ExpenseWise.Application.DTOs.WalletSummaryDto> ?? Enumerable.Empty<ExpenseWise.Application.DTOs.WalletSummaryDto>();
+    var last = ViewBag.LastTransactions as IEnumerable<ExpenseWise.Domain.Entities.Transaction> ?? Enumerable.Empty<ExpenseWise.Domain.Entities.Transaction>();
+}
+<h2>Tableau de bord</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-dark shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Solde total</h5>
+                <p class="display-6">@((decimal)ViewBag.TotalBalance).ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Dépenses mois</h5>
+                <p class="display-6 text-danger">@((decimal)ViewBag.ExpensesMonth).ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Revenus mois</h5>
+                <p class="display-6 text-success">@((decimal)ViewBag.IncomeMonth).ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Portefeuilles</div>
+            <div class="card-body">
+                <table class="table">
+                    <thead><tr><th>Nom</th><th>Solde</th></tr></thead>
+                    <tbody>
+                    @foreach (var w in wallets)
+                    {
+                        <tr>
+                            <td>@w.Name (@w.Currency)</td>
+                            <td class="text-end">@w.CurrentBalance.ToString("N2")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Dernières transactions</div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    @foreach (var t in last)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@t.Date.ToString("dd/MM") - @t.Payee</span>
+                            <span class="fw-bold @(t.Type == ExpenseWise.Domain.Enums.TransactionType.Expense ? "text-danger" : "text-success")">@t.Amount.ToString("N2")</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

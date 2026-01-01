@@ -1,0 +1,19 @@
+@model ExpenseWise.Domain.Entities.Transaction
+@{
+    ViewData["Title"] = "Détails transaction";
+}
+<h2>@Model.Payee</h2>
+<dl class="row">
+    <dt class="col-sm-3">Montant</dt>
+    <dd class="col-sm-9">@Model.Amount.ToString("N2")</dd>
+    <dt class="col-sm-3">Type</dt>
+    <dd class="col-sm-9">@Model.Type</dd>
+    <dt class="col-sm-3">Date</dt>
+    <dd class="col-sm-9">@Model.Date.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Catégorie</dt>
+    <dd class="col-sm-9">@Model.Category?.Name</dd>
+    <dt class="col-sm-3">Notes</dt>
+    <dd class="col-sm-9">@Model.Notes</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

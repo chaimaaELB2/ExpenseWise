@@ -1,0 +1,78 @@
+@model ExpenseWise.Application.Common.PaginatedList<ExpenseWise.Application.DTOs.TransactionDto>
+@{
+    ViewData["Title"] = "Transactions";
+    var filter = (ExpenseWise.Application.DTOs.TransactionFilter)ViewBag.Filter;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Transactions</h2>
+    <a class="btn btn-primary" asp-action="Create">Créer</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-2">
+        <label class="form-label">Portefeuille</label>
+        <select name="WalletId" class="form-select" asp-items="ViewBag.Wallets">
+            <option value="">Tous</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Type</label>
+        <select name="Type" class="form-select">
+            <option value="">Tous</option>
+            <option value="Expense">Dépense</option>
+            <option value="Income">Revenu</option>
+            <option value="TransferOut">Transfert (sortie)</option>
+            <option value="TransferIn">Transfert (entrée)</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Date début</label>
+        <input type="date" name="StartDate" class="form-control" value="@(filter.StartDate?.ToString("yyyy-MM-dd"))" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Date fin</label>
+        <input type="date" name="EndDate" class="form-control" value="@(filter.EndDate?.ToString("yyyy-MM-dd"))" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Recherche</label>
+        <input type="text" name="Search" class="form-control" value="@filter.Search" placeholder="Libellé ou notes" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-outline-secondary w-100" type="submit">Filtrer</button>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Portefeuille</th>
+            <th>Type</th>
+            <th>Catégorie</th>
+            <th>Libellé</th>
+            <th class="text-end">Montant</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var tx in Model)
+    {
+        <tr>
+            <td>@tx.Date.ToString("dd/MM/yyyy")</td>
+            <td>@tx.WalletName</td>
+            <td>@tx.Type</td>
+            <td>@tx.CategoryName</td>
+            <td>@tx.Payee</td>
+            <td class="text-end">@tx.Amount.ToString("N2")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@tx.Id">Détails</a>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@tx.Id">Modifier</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@tx.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<nav class="d-flex justify-content-between">
+    <a class="btn btn-outline-secondary @(Model.HasPreviousPage ? "" : "disabled")" asp-route-page="@(filter.Page - 1)">Précédent</a>
+    <span class="align-self-center">Page @Model.PageIndex / @Model.TotalPages</span>
+    <a class="btn btn-outline-secondary @(Model.HasNextPage ? "" : "disabled")" asp-route-page="@(filter.Page + 1)">Suivant</a>
+</nav>

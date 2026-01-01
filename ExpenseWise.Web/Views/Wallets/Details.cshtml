@@ -1,0 +1,15 @@
+@model ExpenseWise.Domain.Entities.Wallet
+@{
+    ViewData["Title"] = "Détails portefeuille";
+}
+<h2>@Model.Name</h2>
+<dl class="row">
+    <dt class="col-sm-3">Devise</dt>
+    <dd class="col-sm-9">@Model.Currency</dd>
+    <dt class="col-sm-3">Solde initial</dt>
+    <dd class="col-sm-9">@Model.InitialBalance.ToString("N2")</dd>
+    <dt class="col-sm-3">Solde courant</dt>
+    <dd class="col-sm-9">@((decimal)ViewBag.CurrentBalance).ToString("N2")</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>
